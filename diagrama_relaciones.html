@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Diagrama ER - Edificio Simple</title>
+    <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 1200px; margin: 0 auto; padding: 20px; background: #f5f5f5; }
+        .header { text-align: center; background: white; padding: 20px; border-radius: 10px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+        .mermaid { background: white; padding: 20px; border-radius: 10px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+        h1 { color: #333; }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>🏢 Diagrama de Relaciones - Edificio Simple</h1>
+        <p>ER Diagram profesional con Mermaid.js. Abre en browser.</p>
+    </div>
+    <div class="mermaid">
+        erDiagram
+            TORRE ||--o{ PISOS_DPTO : "contiene"
+            PISOS_DPTO ||--o{ DPTO : "tiene"
+            DPTO ||--o{ OCUPANTES : "ocupa"
+            DPTO ||--o{ BODEGA : "asignada"
+            DPTO ||--o{ DEUDA : "genera"
+            DPTO ||--o{ PARKING : "propiedad"
+            CLIENTES ||--o{ OCUPANTES : "es"
+            CLIENTES }|--|| CLIENTE_TIPO : "tiene"
+            TIPO ||--o{ CLIENTE_TIPO : "clasifica"
+            GIROS ||--o{ EMPLEADOS : "paga"
+            GIROS ||--o{ DEUDA_GIRO : "asociado"
+            GIROS ||--o{ GASTOS_COMUNES : "financia"
+            EMPLEADOS ||--o{ VENTAS : ""  %% si aplica
+            DEUDA ||--o{ DEUDA_GIRO : "relacionada"
+            SECCION_BODEGA ||--o{ BODEGA : "tipo"
+            PISOS_ESTAC ||--o{ PARKING : "nivel"
+            TIPO_EMP ||--o{ EMPLEADOS : "cargo"
+            TIPO_GC ||--o{ GASTOS_COMUNES : "tipo"
+    </div>
+    <script>mermaid.initialize({startOnLoad:true, theme: 'base'});</script>
+</body>
+</html>
+
